@@ -24,7 +24,7 @@ export default function PrivacyPage() {
       <p>The form is delivered by an email service. We do not sell your details.</p>
       <h2>What stays in your browser</h2>
       <p>
-        The site does not use advertising or tracking cookies.
+        The site does not use advertising or tracking cookies. The interactive demo uses fictional sample data. Project planner selections are used to prepare a project brief; they are not submitted to us until you send the contact form. Brief downloads are saved by your browser.
       </p>
       <p className="mt-3">
         To limit spam, our server briefly keeps the network address that sent a message in its

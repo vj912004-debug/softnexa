@@ -6,6 +6,8 @@ import { AnimatedHero } from "@/components/marketing/animated-hero";
 import { LandingReveal } from "@/components/marketing/landing-reveal";
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
+import { industries } from "@/data/industries";
+import { IndustryCards } from "@/components/marketing/industry-cards";
 import { site, siteUrl } from "@/config/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -31,7 +33,7 @@ export default function HomePage() {
       </section>
       <section className="sn-feature-section" id="solutions">
         <LandingReveal className="shell sn-feature-grid">
-          <div><p className="sn-kicker">Solutions built for you</p><h2>Less manual work.<br/>More room to grow.</h2><p>Connect sales, inventory, accounts, approvals and reporting. Build a digital foundation that grows with your business, instead of adding more complexity.</p><Link href="/solutions" className="sn-button sn-button-secondary">Explore solutions</Link></div>
+          <div><p className="sn-kicker">Solutions built for you</p><h2>Less manual work.<br/>More room to grow.</h2><p>Connect sales, inventory, accounts, approvals and reporting. Build a digital foundation that grows with your business, instead of adding more complexity.</p><div className="sn-feature-actions"><Link href="/solutions" className="sn-button sn-button-secondary">Explore solutions</Link><Link href="/demo" className="sn-button sn-button-primary">Try interactive demo</Link></div></div>
           <div className="sn-benefits">
             {[
               {Icon: Boxes, title:"One connected system", text:"Unify ERP, CRM and business data in one place."},
@@ -42,7 +44,10 @@ export default function HomePage() {
           </div>
         </LandingReveal>
       </section>
-      <section className="shell sn-section" id="work">
+      <section className="shell sn-section sn-home-industries">
+        <LandingReveal><SectionHeading label="Industry expertise" title="Built around your business." description="Explore workflows for the industries we can build for." action={<Link href="/industries" className="sn-text-link">All industries <ArrowUpRight size={18} aria-hidden="true"/></Link>}/><IndustryCards items={industries.slice(0,3)}/></LandingReveal>
+      </section>
+      <section className="shell sn-section sn-home-work" id="work">
         <LandingReveal>
         <SectionHeading label="Our approach in action" title="See what's possible." description="Explore sample projects that illustrate how we solve real business problems." action={<Link className="sn-text-link" href="/work">Explore our work <ArrowUpRight size={18} aria-hidden="true"/></Link>}/>
         <ProjectCards items={projects}/>

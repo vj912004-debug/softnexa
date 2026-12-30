@@ -30,7 +30,7 @@ export function Footer() {
           </div>
           <nav aria-label="Company"><h2>Company</h2>{sections.filter(({id}) => id !== "home").map(({id,label}) => <Link href={sectionHref(id)} key={id}>{label}</Link>)}</nav>
           <nav aria-label="Services"><h2>What we do</h2>{featured.map(([label,href]) => <Link href={href} key={href}>{label}</Link>)}<Link href="/services">All services</Link></nav>
-          <div><h2>Get in touch</h2><p>Tell us what you're building.</p><Link href="/contact" className="sn-footer-cta">Start a project</Link>
+          <div><h2>Get in touch</h2><p>Tell us what you&apos;re building.</p><Link href="/plan" className="sn-footer-cta">Start a project</Link><Link href="/demo">Interactive demo</Link><Link href="/faq">Frequently asked questions</Link>
             {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}{site.phone && <a href={`tel:${site.phone}`}>{site.phone}</a>}{site.address && <p>{site.address}</p>}
           </div>
         </div>

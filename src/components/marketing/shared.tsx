@@ -12,7 +12,7 @@ export function SectionHeading({label, title, description, action}: {label?:stri
   return <div className="sn-section-heading"><div>{label && <p className="sn-kicker">{label}</p>}<h2>{title}</h2>{description && <p>{description}</p>}</div>{action}</div>;
 }
 export function PageCTA({title="Ready to build something better?", description="Tell us about your goals. We'll help you work out the right solution."}: {title?:string;description?:string}) {
-  return <section className="shell sn-cta-section"><div className="sn-cta"><div><h2>{title}</h2><p>{description}</p></div><Link href="/contact" className="sn-button sn-button-primary">Start a project</Link></div></section>;
+  return <section className="shell sn-cta-section"><div className="sn-cta"><div><h2>{title}</h2><p>{description}</p></div><Link href="/plan" className="sn-button sn-button-primary">Start a project</Link></div></section>;
 }
 const shortNames: Record<string, string> = {
   "custom-software": "ERP & CRM software",

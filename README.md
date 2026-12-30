@@ -56,3 +56,7 @@ The form allows five messages every ten minutes from one address. The count is h
 The new entry points are `/`, `/services`, `/solutions`, `/work`, `/about` and `/contact`. Existing service and project detail slugs remain available, and old homepage hash links are redirected in the client.
 
 The enquiry form continues to use the existing Resend-backed API. Set the private `RESEND_API_KEY`, `CONTACT_FROM` and `CONTACT_TO` values in Vercel. Optional public contact information can be configured with the `NEXT_PUBLIC_CONTACT_*` variables in `.env.example`. Sample portfolios are intentionally labelled; replace them only with approved client work.
+
+## Client discovery features
+
+The project planner at `/plan` generates a brief locally and passes validated catalogue choices into the existing contact form. The interactive demo at `/demo` uses fictional, browser-only sample records and does not send messages or modify a live system. Industry detail pages are illustrative and the FAQ is searchable. No new API keys or paid services are needed for these features. Live enquiry delivery still depends on the existing Resend integration.

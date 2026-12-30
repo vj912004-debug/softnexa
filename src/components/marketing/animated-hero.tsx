@@ -93,7 +93,7 @@ export function AnimatedHero() {
               We build powerful ERP &amp; CRM systems, fast websites and intelligent automation that simplify the way your business works.
             </motion.p>
             <motion.div className="sn-actions" variants={reveal}>
-              <Link href="/contact" className="sn-button sn-button-primary sn-hero-primary">
+              <Link href="/plan" className="sn-button sn-button-primary sn-hero-primary">
                 Start your project
                 <motion.span className="sn-hero-action-icon" whileHover={reduced ? undefined : { x: 2, y: -2 }}>
                   <ArrowUpRight size={19} strokeWidth={2} aria-hidden="true" />

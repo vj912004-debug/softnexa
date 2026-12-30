@@ -19,7 +19,7 @@ export function Header() {
     else dialog.current?.close();
   }, [open]);
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 64rem)");
+    const media = window.matchMedia("(min-width: 70rem)");
     const close = () => { if (media.matches) setOpen(false); };
     media.addEventListener("change", close);
     return () => media.removeEventListener("change", close);
@@ -55,7 +55,7 @@ export function Header() {
           <SoftNxaWordmark className="h-7 w-auto" />
         </Link>
         <nav className="sn-desktop-nav" aria-label="Main navigation">{links}</nav>
-        <Link href="/contact" className="sn-button sn-button-primary sn-header-cta">Start a project</Link>
+        <Link href="/plan" className="sn-button sn-button-primary sn-header-cta">Start a project</Link>
         <button className="sn-menu-toggle" ref={toggle} type="button" aria-label="Open menu"
           aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
           <Menu size={25} aria-hidden="true" />
@@ -70,7 +70,7 @@ export function Header() {
           <button className="sn-menu-toggle" aria-label="Close menu" type="button" onClick={dismiss}><X size={25} /></button>
         </div>
         <nav className="sn-mobile-nav" aria-label="Mobile navigation">{links}</nav>
-        <Link href="/contact" className="sn-button sn-button-primary" onClick={() => setOpen(false)}>Start a project</Link>
+        <Link href="/plan" className="sn-button sn-button-primary" onClick={() => setOpen(false)}>Start a project</Link>
       </dialog>
     </header>
   );

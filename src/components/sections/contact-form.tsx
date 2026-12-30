@@ -1,10 +1,11 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, CheckCircle2, ChevronDown, LoaderCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2, ChevronDown, LoaderCircle, ClipboardList, Download } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { getService } from "@/data/services";
+import { describePlan, getGoal, parsePlan } from "@/data/planner";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { buttonStyles } from "@/components/ui/button";
@@ -41,9 +42,12 @@ const control =
   "w-full rounded-panel border border-control bg-bg px-4 text-ink transition-colors placeholder:text-muted hover:border-muted focus:border-cyan focus:outline-1 focus:outline-cyan aria-invalid:border-bad";
 
 export function ContactForm() {
-  const selectedService = getService(useSearchParams().get("service") ?? "")?.title ?? "";
+  const params = useSearchParams();
+  const importedPlan = parsePlan(params);
+  const selectedService = getService(importedPlan ? (getGoal(importedPlan.goal)?.service ?? "") : (params.get("service") ?? ""))?.title ?? "";
   const {
     register,
+    getValues,
     handleSubmit,
     setError,
     reset,
@@ -56,8 +60,8 @@ export function ContactForm() {
       phone: "",
       company: "",
       service: selectedService,
-      budget: "Not sure yet",
-      message: "",
+      budget: importedPlan?.budget ?? "Not sure yet",
+      message: importedPlan ? describePlan(importedPlan) : "",
     },
   });
   const [problem, setProblem] = useState<string | null>(null);
@@ -91,6 +95,14 @@ export function ContactForm() {
       setProblem(navigator.onLine ? problems.failed : problems.offline);
     }
   });
+
+  function downloadEnquiry() {
+    const value = getValues();
+    const text = ["SoftNxa project enquiry", `Name: ${value.name}`, `Company: ${value.company}`, `Email: ${value.email}`, `Phone: ${value.phone}`, `Service: ${value.service}`, `Budget: ${value.budget}`, "", value.message].join("\n");
+    const url = URL.createObjectURL(new Blob([text], {type:"text/plain;charset=utf-8"}));
+    const a = document.createElement("a"); a.href=url; a.download="softnxa-enquiry.txt"; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
 
   if (sent) {
     return (
@@ -160,6 +172,7 @@ export function ContactForm() {
       aria-label="Contact"
       className="grid gap-x-5 gap-y-6 sm:grid-cols-2"
     >
+      {importedPlan && <div className="sn-imported-brief sm:col-span-2"><ClipboardList size={22} aria-hidden="true"/><div><strong>Project brief imported</strong><p>Review or edit your requirements below before sending.</p></div></div>}
       {problem && (
         <div
           ref={notice}
@@ -168,7 +181,7 @@ export function ContactForm() {
           className="flex gap-3 rounded-panel border border-bad p-4 outline-none sm:col-span-2"
         >
           <AlertCircle className="mt-0.5 size-5 shrink-0 text-bad" aria-hidden="true" />
-          {problem}
+          <div><p>{problem}</p><button type="button" className="sn-text-link mt-2" onClick={downloadEnquiry}><Download size={16}/> Save a copy of your enquiry</button></div>
         </div>
       )}
       {wrap(
