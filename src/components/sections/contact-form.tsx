@@ -1,8 +1,10 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, ArrowRight, CheckCircle2, ChevronDown, LoaderCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2, ChevronDown, LoaderCircle } from "lucide-react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { getService } from "@/data/services";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { buttonStyles } from "@/components/ui/button";
@@ -28,6 +30,7 @@ const control =
   "w-full rounded-panel border border-control bg-bg px-4 text-ink transition-colors placeholder:text-muted hover:border-muted focus:border-cyan focus:outline-1 focus:outline-cyan aria-invalid:border-bad";
 
 export function ContactForm() {
+  const selectedService = getService(useSearchParams().get("service") ?? "")?.title ?? "";
   const {
     register,
     handleSubmit,
@@ -41,8 +44,8 @@ export function ContactForm() {
       email: "",
       phone: "",
       company: "",
-      service: "",
-      budget: "",
+      service: selectedService,
+      budget: "Not sure yet",
       message: "",
     },
   });
@@ -189,7 +192,7 @@ export function ContactForm() {
       )}
       {wrap(
         "phone",
-        "Phone number",
+        "Phone number (optional)",
         <input
           {...field("phone")}
           type="tel"
@@ -198,7 +201,7 @@ export function ContactForm() {
         />,
       )}
       {wrap("service", "Service", select("service", "Choose a service", serviceOptions))}
-      {wrap("budget", "Project budget", select("budget", "Choose a range", budgetOptions))}
+      {wrap("budget", "Project budget (optional)", select("budget", "Choose a range", budgetOptions))}
       {wrap(
         "message",
         "About your project",
@@ -234,11 +237,11 @@ export function ContactForm() {
             </>
           ) : (
             <>
-              Send message <ArrowRight className="size-5" aria-hidden="true" />
+              Send message
             </>
           )}
         </button>
-        <p className="text-[0.95rem] text-muted">
+        <p className="text-[0.9rem] text-muted">
           We use your details only to reply. See our{" "}
           <Link href="/privacy" className="text-ink underline underline-offset-4">
             Privacy Policy

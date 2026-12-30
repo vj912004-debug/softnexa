@@ -11,7 +11,7 @@ export const contactSchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(/^\+?[\d\s()-]{7,20}$/, "Enter a phone number, with the country code if you can."),
+    .refine((value) => value === "" || /^\+?[\d\s()-]{7,20}$/.test(value), "Enter a phone number, with the country code if you can."),
   company: z.string().trim().max(120, "Use 120 characters or fewer."),
   service: z.string().refine((value) => serviceOptions.includes(value), "Choose a service."),
   budget: z

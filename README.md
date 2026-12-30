@@ -50,3 +50,9 @@ The form allows five messages every ten minutes from one address. The count is h
 - `src/lib`, `src/hooks`: shared logic
 
 `public/core.webp` is the still image of the hero sculpture. It shows first, and stays for visitors who prefer reduced motion.
+
+## Multi-page website
+
+The new entry points are `/`, `/services`, `/solutions`, `/work`, `/about` and `/contact`. Existing service and project detail slugs remain available, and old homepage hash links are redirected in the client.
+
+The enquiry form continues to use the existing Resend-backed API. Set the private `RESEND_API_KEY`, `CONTACT_FROM` and `CONTACT_TO` values in Vercel. Optional public contact information can be configured with the `NEXT_PUBLIC_CONTACT_*` variables in `.env.example`. Sample portfolios are intentionally labelled; replace them only with approved client work.

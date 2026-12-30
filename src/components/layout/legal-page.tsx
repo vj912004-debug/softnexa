@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 /** Shared layout for the policy drafts. */
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <article className="shell pt-[calc(var(--header-h)+4rem)] pb-28">
+    <article className="shell pt-16 pb-28">
       <h1 className="text-[clamp(2.5rem,6vw,5rem)]">{title}</h1>
       <p className="mt-6 max-w-[65ch] rounded-panel border border-dashed border-warn p-4">
         Draft. The items marked “To be added” need details from SoftNxa Technology, and the text

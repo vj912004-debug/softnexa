@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <section className="shell relative isolate grid min-h-svh content-center overflow-clip pt-(--header-h)">
+    <section className="shell relative isolate grid min-h-svh content-center overflow-clip py-20">
       <svg
         viewBox="0 0 32 32"
         aria-hidden="true"
@@ -24,7 +24,7 @@ export default function NotFound() {
       </p>
       <div className="mt-9 flex flex-col gap-3 sm:flex-row">
         <ButtonLink href="/">Go to the home page</ButtonLink>
-        <ButtonLink href="/#contact" variant="secondary">
+        <ButtonLink href="/contact" variant="secondary">
           Contact us
         </ButtonLink>
       </div>

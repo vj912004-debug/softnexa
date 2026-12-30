@@ -10,17 +10,17 @@ export const site = {
   description:
     "SoftNxa Technology designs and builds custom software, websites, mobile apps, AI tools and business automation.",
   /** TODO: public email address */
-  email: null as string | null,
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
   /** TODO: phone in international format, for example "+91…" */
-  phone: null as string | null,
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || null,
   /** TODO: WhatsApp number, digits only with country code */
-  whatsapp: null as string | null,
+  whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || null,
   /** TODO: office address, on one line */
-  address: null as string | null,
+  address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS || null,
   /** TODO: full profile links */
   social: {
-    linkedin: null as string | null,
-    instagram: null as string | null,
+    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || null,
+    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || null,
   },
 } as const;
 

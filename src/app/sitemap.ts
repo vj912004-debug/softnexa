@@ -6,6 +6,11 @@ import { services } from "@/data/services";
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "",
+    "/about",
+    "/services",
+    "/solutions",
+    "/work",
+    "/contact",
     ...services.map(({ slug }) => `/services/${slug}`),
     ...projects.map(({ slug }) => `/work/${slug}`),
     "/privacy",
