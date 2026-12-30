@@ -33,8 +33,12 @@ export const budgetOptions = [
   "Above ₹15 lakh",
 ] as const;
 
-/** The live domain. Set NEXT_PUBLIC_SITE_URL when you deploy. */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
-  /\/$/,
-  "",
-);
+/**
+ * The live domain. Set NEXT_PUBLIC_SITE_URL when you have your own; until then
+ * Vercel supplies the project's address. Used on the server only.
+ */
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (vercelHost ? `https://${vercelHost}` : "http://localhost:3000")
+).replace(/\/$/, "");
