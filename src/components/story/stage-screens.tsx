@@ -8,7 +8,15 @@ type ScreenProps = { kit: StoryKit };
 
 const quiet = "border border-rule bg-bg text-muted";
 
-function Pair({ label, children, className = "" }: { label: string; children: ReactNode; className?: string }) {
+function Pair({
+  label,
+  children,
+  className = "",
+}: {
+  label: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <div className={className}>
       <dt className="text-[0.86em] text-muted">{label}</dt>
@@ -19,7 +27,7 @@ function Pair({ label, children, className = "" }: { label: string; children: Re
 
 function OrderNo({ kit, className = "" }: ScreenProps & { className?: string }) {
   return (
-    <kit.Value id="no" className={`record leading-none text-action ${className}`}>
+    <kit.Value id="no" className={`record leading-none ${className}`}>
       {order.no}
     </kit.Value>
   );
@@ -51,7 +59,7 @@ function Enquiry({ kit }: ScreenProps) {
         </dl>
       </kit.Record>
       <ul className="grid gap-2" aria-label="Other enquiries">
-        <li className="flex items-center gap-3 border-2 border-ink bg-surface p-3">
+        <li className="flex items-center gap-3 border-2 border-copy-yellow bg-surface p-3">
           <MessageSquareText className="size-5 shrink-0" aria-hidden="true" />
           <span className="font-semibold">WhatsApp message</span>
         </li>
@@ -86,10 +94,19 @@ function Quotation({ kit }: ScreenProps) {
       <table className="tnum w-full border-y border-ink text-left">
         <thead className="text-[0.86em] text-muted">
           <tr className="border-b border-rule">
-            <th scope="col" className="py-2 pr-2 pl-5 font-normal">Item</th>
-            <th scope="col" className="border-l border-rule px-2.5 text-right font-normal">Qty</th>
-            <th scope="col" className="border-l border-rule px-2.5 text-right font-normal">Rate</th>
-            <th scope="col" className="hidden border-l border-rule pr-5 pl-2.5 text-right font-normal @md:table-cell">
+            <th scope="col" className="py-2 pr-2 pl-5 font-normal">
+              Item
+            </th>
+            <th scope="col" className="border-l border-rule px-2.5 text-right font-normal">
+              Qty
+            </th>
+            <th scope="col" className="border-l border-rule px-2.5 text-right font-normal">
+              Rate
+            </th>
+            <th
+              scope="col"
+              className="hidden border-l border-rule pr-5 pl-2.5 text-right font-normal @md:table-cell"
+            >
               Amount
             </th>
           </tr>
@@ -137,8 +154,16 @@ function Job({ kit }: ScreenProps) {
       <div className="@2xl:pr-4">
         <p className="mb-3 font-semibold">Planned</p>
         <div className="grid grid-cols-2 gap-2 @2xl:grid-cols-1">
-          <p className={`p-3 ${quiet}`}><span className="record text-[1.08em]">1049</span><br />Wall plates</p>
-          <p className={`p-3 ${quiet}`}><span className="record text-[1.08em]">1050</span><br />Pipe clamps</p>
+          <p className={`p-3 ${quiet}`}>
+            <span className="record text-[1.08em]">1049</span>
+            <br />
+            Wall plates
+          </p>
+          <p className={`p-3 ${quiet}`}>
+            <span className="record text-[1.08em]">1050</span>
+            <br />
+            Pipe clamps
+          </p>
         </div>
       </div>
       <div className="@2xl:border-x @2xl:border-rule @2xl:px-4">
@@ -164,14 +189,18 @@ function Job({ kit }: ScreenProps) {
               <span className="font-semibold">90 of {order.qty}</span>
             </p>
             <div className="mt-1.5 h-2.5 border border-ink">
-              <kit.Bar value={0.75} className="bg-action" />
+              <kit.Bar value={0.75} className="bg-copy-yellow" />
             </div>
           </kit.New>
         </kit.Record>
       </div>
       <div className="@2xl:pl-4">
         <p className="mb-3 font-semibold">Done</p>
-        <p className={`p-3 ${quiet}`}><span className="record text-[1.08em]">1046</span><br />Shelf supports</p>
+        <p className={`p-3 ${quiet}`}>
+          <span className="record text-[1.08em]">1046</span>
+          <br />
+          Shelf supports
+        </p>
       </div>
     </div>
   );
@@ -195,10 +224,14 @@ function Stock({ kit }: ScreenProps) {
             <div>
               <OrderNo kit={kit} className="text-[1.45em]" />
               <div>
-                <kit.Value id="item" className="mt-1 leading-snug font-semibold">{order.item}</kit.Value>
+                <kit.Value id="item" className="mt-1 leading-snug font-semibold">
+                  {order.item}
+                </kit.Value>
               </div>
             </div>
-            <span className="@2xl:mt-3 @2xl:inline-block"><kit.Stamped status="Reserved" /></span>
+            <span className="@2xl:mt-3 @2xl:inline-block">
+              <kit.Stamped status="Reserved" />
+            </span>
           </div>
           <Count label="In stock" value={inStock} />
           <Count label="Reserved" value={order.qty} mark />
@@ -219,7 +252,9 @@ function Stock({ kit }: ScreenProps) {
           </p>
         </kit.New>
       </kit.Record>
-      <OtherItem cols={cols} name="Pipe clamps" values={[310, 40, 270]} />
+      <div className="short:@2xl:hidden">
+        <OtherItem cols={cols} name="Pipe clamps" values={[310, 40, 270]} />
+      </div>
     </div>
   );
 }
@@ -242,7 +277,9 @@ function Count({ label, value, mark }: { label: string; value: number; mark?: bo
   return (
     <p className="@2xl:text-right">
       <span className="block text-[0.86em] text-muted @2xl:sr-only">{label}</span>
-      <span className={`record text-[1.8em] leading-tight ${mark ? "bg-copy-pink px-1.5" : ""}`}>{value}</span>
+      <span className={`record text-[1.8em] leading-tight ${mark ? "bg-copy-pink px-1.5" : ""}`}>
+        {value}
+      </span>
     </p>
   );
 }
@@ -258,11 +295,16 @@ function Dispatch({ kit }: ScreenProps) {
         </div>
         <div className="p-[1.1em]">
           <p className="text-[0.86em] text-muted">Deliver to</p>
-          <kit.Value id="customer" className="font-display text-[1.45em] leading-tight font-extrabold [font-stretch:90%]">
+          <kit.Value
+            id="customer"
+            className="font-display text-[1.45em] leading-tight font-extrabold [font-stretch:90%]"
+          >
             {order.customer}
           </kit.Value>
           <div>
-            <kit.Value id="item" className="mt-1">{order.item}</kit.Value>
+            <kit.Value id="item" className="mt-1">
+              {order.item}
+            </kit.Value>
           </div>
         </div>
         <kit.New>
@@ -279,13 +321,19 @@ function Dispatch({ kit }: ScreenProps) {
             <span className="flex flex-col items-center">
               <span
                 className={`grid size-8 place-items-center border-2 ${
-                  i < 2 ? "border-ink bg-ink text-bg" : i === 2 ? "border-[#131a3a] bg-copy-yellow text-[#131a3a]" : "border-control"
+                  i < 2
+                    ? "border-ink bg-ink text-bg"
+                    : i === 2
+                      ? "border-[#0b1f1c] bg-copy-yellow text-[#0b1f1c]"
+                      : "border-control"
                 }`}
               >
                 {i < 2 && <Check className="size-4" strokeWidth={3} aria-hidden="true" />}
                 {i === 2 && <Truck className="size-4" aria-hidden="true" />}
               </span>
-              {i < steps.length - 1 && <span className={`h-6 w-0.5 ${i < 2 ? "bg-ink" : "bg-control"}`} />}
+              {i < steps.length - 1 && (
+                <span className={`h-6 w-0.5 ${i < 2 ? "bg-ink" : "bg-control"}`} />
+              )}
             </span>
             <span className={`pt-0.5 ${i === 3 ? "text-muted" : "font-semibold"}`}>
               {step}
@@ -304,7 +352,9 @@ function Invoice({ kit }: ScreenProps) {
       <kit.Record torn>
         <div className="flex items-start justify-between gap-3 px-5 pt-6 pb-4">
           <div>
-            <p className="font-display text-[1.2em] leading-none font-extrabold [font-stretch:110%]">Tax invoice</p>
+            <p className="font-display text-[1.2em] leading-none font-extrabold [font-stretch:110%]">
+              Tax invoice
+            </p>
             <p className="record mt-2">{order.invoiceNo}</p>
           </div>
           <kit.Stamped status="Pending" />
@@ -312,15 +362,25 @@ function Invoice({ kit }: ScreenProps) {
         <dl className="border-t border-ink [&>div]:px-5 [&>div]:py-2.5">
           <div className="flex items-center justify-between border-b border-rule">
             <dt className="text-muted">From order</dt>
-            <dd><OrderNo kit={kit} className="text-[1.2em]" /></dd>
+            <dd>
+              <OrderNo kit={kit} className="text-[1.2em]" />
+            </dd>
           </div>
           <div className="flex justify-between gap-3 border-b border-rule">
             <dt className="text-muted">Bill to</dt>
-            <dd><kit.Value id="customer" className="font-semibold">{order.customer}</kit.Value></dd>
+            <dd>
+              <kit.Value id="customer" className="font-semibold">
+                {order.customer}
+              </kit.Value>
+            </dd>
           </div>
           <div className="flex justify-between gap-3 border-b border-rule">
-            <dt><kit.Value id="item">{order.item}</kit.Value></dt>
-            <dd className="tnum whitespace-nowrap">{order.qty} × {rupees(order.rate)}</dd>
+            <dt>
+              <kit.Value id="item">{order.item}</kit.Value>
+            </dt>
+            <dd className="tnum whitespace-nowrap">
+              {order.qty} × {rupees(order.rate)}
+            </dd>
           </div>
           <div className="flex justify-between border-b border-rule">
             <dt className="text-muted">GST 18%</dt>
@@ -328,7 +388,11 @@ function Invoice({ kit }: ScreenProps) {
           </div>
           <div className="flex items-end justify-between !py-4">
             <dt className="font-semibold">To pay</dt>
-            <dd><kit.Value id="amount" className="record text-[2.1em] leading-none">{rupees(order.total)}</kit.Value></dd>
+            <dd>
+              <kit.Value id="amount" className="record text-[2.1em] leading-none">
+                {rupees(order.total)}
+              </kit.Value>
+            </dd>
           </div>
         </dl>
       </kit.Record>
@@ -337,12 +401,14 @@ function Invoice({ kit }: ScreenProps) {
         <ul className="mt-3 grid gap-2">
           {["Customer", "Item and quantity", "Rate and GST", "Delivery details"].map((line) => (
             <li key={line} className="flex items-center gap-2.5">
-              <Check className="size-5 shrink-0 text-action" strokeWidth={2.5} aria-hidden="true" />
+              <Check className="size-5 shrink-0 text-link" strokeWidth={2.5} aria-hidden="true" />
               {line}
             </li>
           ))}
         </ul>
-        <p className="mt-4 border-t border-control pt-3 text-muted">Typed again by hand: nothing.</p>
+        <p className="mt-4 border-t border-control pt-3 text-muted">
+          Typed again by hand: nothing.
+        </p>
       </kit.New>
     </div>
   );
@@ -361,7 +427,9 @@ function Paid({ kit }: ScreenProps) {
           {rupees(order.total)}
         </kit.Value>
         <div>
-          <kit.Value id="customer" className="mt-3 font-semibold">{order.customer}</kit.Value>
+          <kit.Value id="customer" className="mt-3 font-semibold">
+            {order.customer}
+          </kit.Value>
         </div>
         <div>
           <kit.Value id="item">{order.item}</kit.Value>
@@ -375,9 +443,12 @@ function Paid({ kit }: ScreenProps) {
         <p className="font-semibold">Everything that happened to order {order.no}</p>
         <ol className="mt-3">
           {stages.map((stage) => (
-            <li key={stage.id} className="flex items-center justify-between gap-3 border-t border-rule py-2">
+            <li
+              key={stage.id}
+              className="flex items-center justify-between gap-3 border-t border-rule py-2"
+            >
               <span>{stage.name}</span>
-              <Check className="size-5 text-action" strokeWidth={2.5} aria-label="Done" />
+              <Check className="size-5 text-link" strokeWidth={2.5} aria-label="Done" />
             </li>
           ))}
         </ol>
@@ -401,14 +472,30 @@ export function StageScreen({ id, kit }: { id: StageId; kit: StoryKit }) {
   return <Screen kit={kit} />;
 }
 
-export function ScreenFrame({ title, fill, footer, children }: { title: string; fill?: boolean; footer?: ReactNode; children: ReactNode }) {
+export function ScreenFrame({
+  title,
+  fill,
+  footer,
+  children,
+}: {
+  title: string;
+  fill?: boolean;
+  footer?: ReactNode;
+  children: ReactNode;
+}) {
   return (
-    <div className={`@container border-2 border-ink bg-panel ${fill ? "flex h-full flex-col" : ""}`}>
-      <p className="flex items-center justify-between gap-3 border-b-2 border-ink bg-surface px-4 py-2.5">
+    <div
+      className={`@container cast-far relative border border-control bg-panel ${fill ? "flex h-full flex-col" : ""}`}
+    >
+      <p className="flex items-center justify-between gap-3 border-b border-rule bg-surface px-4 py-2.5">
         <span className="font-semibold">{title}</span>
         <span className="text-[0.95rem] text-muted">Sample data</span>
       </p>
-      <div className={`p-3 @md:p-5 @2xl:p-8 ${fill ? "flex min-h-0 flex-1 flex-col justify-center @3xl:text-[clamp(1.0625rem,2.35vh,1.35rem)]" : ""}`}>{children}</div>
+      <div
+        className={`lit p-3 @md:p-5 @2xl:p-8 ${fill ? "flex min-h-0 flex-1 flex-col justify-center @2xl:short:p-5 @2xl:text-[clamp(0.9rem,2.35vh,1.35rem)]" : ""}`}
+      >
+        {children}
+      </div>
       {footer}
     </div>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Stamp } from "@/components/ui/stamp";
+import { Stamp, statusMark } from "@/components/ui/stamp";
 import { order, stages } from "@/data/sample-order";
 import { rupees } from "@/lib/format";
 
@@ -32,10 +32,10 @@ export function StoryStrip() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="sticky top-(--header-h) z-30 border-y-2 border-ink bg-surface motion-reduce:hidden"
+      className="sticky top-(--header-h) z-30 cast border-y border-control bg-surface motion-reduce:hidden"
     >
-      <div className="shell flex h-14 items-center gap-3">
-        <span className="record text-2xl leading-none text-action">{order.no}</span>
+      <div className="shell flex h-14 overflow-x-clip items-center gap-3">
+        <span className="record text-2xl leading-none">{order.no}</span>
         <span className="record text-lg leading-none">
           {stage.priced ? rupees(order.total) : "No price yet"}
         </span>
@@ -47,7 +47,7 @@ export function StoryStrip() {
         {stages.map((item, i) => (
           <span key={item.id} className="flex-1 bg-rule">
             <span
-              className={`block h-full origin-left bg-action transition-transform duration-300 ease-firm ${i <= index ? "" : "scale-x-0"}`}
+              className={`block h-full origin-left ${statusMark(item.status)} transition-transform duration-300 ease-firm ${i <= index ? "" : "scale-x-0"}`}
             />
           </span>
         ))}

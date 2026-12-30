@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anybody, Hanken_Grotesk } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { site } from "@/config/site";
-import { themeScript } from "@/lib/theme";
+import { headScript } from "@/lib/theme";
 import "./globals.css";
 
 const anybody = Anybody({
@@ -29,17 +29,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef1f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c1030" },
-  ],
+  themeColor: "#0b1f1c",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${anybody.variable} ${hanken.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>
       <body className="antialiased">
         <a

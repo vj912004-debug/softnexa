@@ -2,7 +2,7 @@
 
 import { LayoutGroup, motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
-import { Stamp } from "@/components/ui/stamp";
+import { Stamp, statusMark } from "@/components/ui/stamp";
 import { order, stages } from "@/data/sample-order";
 import { duration, ease, spring } from "@/lib/motion";
 import type { StoryKit } from "./kit";
@@ -20,9 +20,9 @@ const movingKit: StoryKit = {
       <motion.div
         layoutId="record"
         transition={spring.move}
-        className={`absolute inset-0 border border-[#131a3a] bg-copy-white ${torn ? "perforated-top" : ""}`}
+        className={`absolute inset-0 border border-[#0b1f1c] bg-copy-white ${torn ? "" : "cast-far"} ${torn ? "perforated-top" : ""}`}
       />
-      <div className="relative">{children}</div>
+      <div className="record-body relative">{children}</div>
     </div>
   ),
   Value: ({ id, className = "", children }) => (
@@ -30,7 +30,7 @@ const movingKit: StoryKit = {
       layoutId={`value-${id}`}
       layout="position"
       transition={spring.move}
-      className={`relative z-10 inline-block ${className}`}
+      className={`travels relative z-10 inline-block ${className}`}
     >
       {children}
     </motion.span>
@@ -70,10 +70,17 @@ function Trail({ index }: { index: number }) {
   return (
     <dl
       aria-label={`Order ${order.no} so far`}
-      className="grid grid-cols-7 border-t-2 border-ink bg-surface text-[0.95rem]"
+      className="grid grid-cols-7 border-t border-rule bg-surface text-[0.95rem]"
     >
       {stages.map((stage, i) => (
-        <div key={stage.id} className="min-w-0 border-rule px-3 py-2.5 not-first:border-l">
+        <div
+          key={stage.id}
+          className="relative min-w-0 border-rule px-3 pt-3 pb-2.5 not-first:border-l"
+        >
+          <span
+            aria-hidden="true"
+            className={`absolute inset-x-0 top-0 h-1 origin-left transition-transform duration-300 ease-firm ${statusMark(stage.status)} ${i <= index ? "" : "scale-x-0"}`}
+          />
           <dt className="text-muted">{stage.name}</dt>
           <dd className="record min-h-6 truncate text-[1.05rem]">
             {i <= index ? (
@@ -119,12 +126,12 @@ export function PinnedStory() {
     <div ref={track} className="h-full">
       <motion.div
         layoutRoot
-        className="shell sticky top-(--header-h) grid h-[calc(100svh-var(--header-h))] grid-cols-[minmax(17rem,1fr)_minmax(0,2.5fr)] gap-x-[clamp(2rem,4vw,5rem)] py-8"
+        className="shell sticky top-(--header-h) grid h-[calc(100svh-var(--header-h))] grid-cols-[minmax(17rem,1fr)_minmax(0,2.5fr)] gap-x-[clamp(2rem,4vw,5rem)] py-8 short:py-4"
       >
         <div className="flex flex-col justify-center">
           <div className="relative pl-6">
             <span className="absolute inset-y-0 left-0 w-1 bg-rule" aria-hidden="true">
-              <motion.span className="block h-full origin-top bg-action" style={{ scaleY: rail }} />
+              <motion.span className="block h-full origin-top bg-ink" style={{ scaleY: rail }} />
             </span>
             <ol aria-label="Order stages">
               {stages.map((item, i) => (
@@ -133,7 +140,7 @@ export function PinnedStory() {
                     type="button"
                     onClick={() => jumpTo(i)}
                     aria-current={i === index ? "step" : undefined}
-                    className={`flex min-h-11 w-full items-center text-left font-display text-[clamp(1.6rem,2.3vw,2.25rem)] leading-none transition-colors ${
+                    className={`flex min-h-11 w-full short:min-h-9 items-center text-left font-display text-[clamp(1.6rem,2.3vw,2.25rem)] leading-none transition-colors ${
                       i === index
                         ? "font-extrabold [font-stretch:125%]"
                         : "font-semibold text-muted [font-stretch:75%] hover:text-ink"
@@ -145,14 +152,31 @@ export function PinnedStory() {
               ))}
             </ol>
           </div>
-          <p aria-live="polite" className="mt-6 min-h-[8.5rem] max-w-[34ch]">
+          <p
+            aria-live="polite"
+            className="mt-6 min-h-[8.5rem] short:mt-4 short:min-h-[6.5rem] max-w-[34ch]"
+          >
             {stage.text}
           </p>
         </div>
         <LayoutGroup id="order-story">
-          <ScreenFrame title={stage.screen} footer={<Trail index={index} />} fill>
-            <StageScreen key={stage.id} id={stage.id} kit={movingKit} />
-          </ScreenFrame>
+          <div className="relative min-h-0 pt-10 short:pt-5">
+            {/* The screens still to come wait behind this one. */}
+            {[2, 1].map((n) => (
+              <p
+                key={n}
+                aria-hidden="true"
+                className={`absolute inset-x-0 h-24 border border-rule bg-surface px-4 text-[0.85rem] leading-5 text-muted transition-opacity duration-300 ${
+                  n === 2 ? "top-0 scale-x-[0.94] short:hidden" : "top-5 scale-x-[0.97] short:top-0"
+                } ${stages[index + n] ? "" : "opacity-0"}`}
+              >
+                {stages[index + n]?.screen}
+              </p>
+            ))}
+            <ScreenFrame title={stage.screen} footer={<Trail index={index} />} fill>
+              <StageScreen key={stage.id} id={stage.id} kit={movingKit} />
+            </ScreenFrame>
+          </div>
         </LayoutGroup>
       </motion.div>
     </div>

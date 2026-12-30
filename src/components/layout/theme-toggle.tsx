@@ -4,7 +4,7 @@ import { Monitor, Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { applyTheme, readTheme, subscribeTheme, type ThemeChoice } from "@/lib/theme";
 
-const next: Record<ThemeChoice, ThemeChoice> = { system: "light", light: "dark", dark: "system" };
+const next: Record<ThemeChoice, ThemeChoice> = { dark: "light", light: "system", system: "dark" };
 const label: Record<ThemeChoice, string> = {
   system: "same as device",
   light: "light",
@@ -13,7 +13,7 @@ const label: Record<ThemeChoice, string> = {
 const icons = { system: Monitor, light: Sun, dark: Moon };
 
 export function ThemeToggle() {
-  const choice = useSyncExternalStore(subscribeTheme, readTheme, () => "system" as const);
+  const choice = useSyncExternalStore(subscribeTheme, readTheme, () => "dark" as const);
   const Icon = icons[choice];
   return (
     <button

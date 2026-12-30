@@ -1,87 +1,80 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 /* ---------- Tokens ---------- */
 
+/* Dark is the default. */
 :root {
-  color-scheme: light;
-  --bg: #eef1f4;
-  --surface: #ffffff;
-  --panel: #dfe5ee;
-  --ink: #131a3a;
-  --muted: #4a5273;
-  --rule: #c3cbdb;
-  --control: #6d7594;
-  --action: #2a35c9;
-  --action-hover: #1f289f;
-  --on-action: #ffffff;
+  color-scheme: dark;
+  --bg: #0b1f1c;
+  --stage: #071715;
+  --surface: #12302b;
+  --panel: #0f2824;
+  --beam: #1b463e;
+  --ink: #eef3ec;
+  --muted: #a9bdb3;
+  --rule: #2b4f47;
+  --control: #6f8f85;
+  --action: #ff6b45;
+  --action-hover: #ff8565;
+  --on-action: #0b1f1c;
+  --action-edge: #ff6b45;
+  --link: #ff6b45;
+  --shadow: 2 10 9;
+  --shadow-strength: 0.55;
 
   /* Copy colours keep their meaning, so they stay the same in both themes. */
-  --copy-white: #ffffff;
-  --copy-yellow: #f5d547;
-  --copy-pink: #f4a9c0;
+  --copy-white: #f7faf5;
+  --copy-yellow: #f4d35e;
+  --copy-pink: #f2a7b5;
 
-  --dur-fast: 140ms;
-  --dur-base: 260ms;
-  --dur-slow: 500ms;
   --ease-out-firm: cubic-bezier(0.2, 0.7, 0.2, 1);
   --header-h: 4rem;
+  /* Time before the hero form starts to fill in. The intro pushes it back. */
+  --t0: 0ms;
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0c1030;
-  --surface: #151b45;
-  --panel: #1b2255;
-  --ink: #e8ebf7;
-  --muted: #a9b1d6;
-  --rule: #323b78;
-  --control: #7c86bf;
-  --action: #8f9bff;
-  --action-hover: #adb6ff;
-  --on-action: #0c1030;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e6ece4;
+  --stage: #d5dfd4;
+  --surface: #ffffff;
+  --panel: #dce5db;
+  --beam: #f6faf3;
+  --ink: #0b1f1c;
+  --muted: #47605a;
+  --rule: #b9c8bc;
+  --control: #6a8079;
+  --action-hover: #ff8565;
+  --action-edge: #0b1f1c;
+  --link: #a82f0c;
+  --shadow: 24 52 45;
+  --shadow-strength: 0.28;
 }
 
-/* Without JavaScript, still follow the system setting. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --bg: #0c1030;
-    --surface: #151b45;
-    --panel: #1b2255;
-    --ink: #e8ebf7;
-    --muted: #a9b1d6;
-    --rule: #323b78;
-    --control: #7c86bf;
-    --action: #8f9bff;
-    --action-hover: #adb6ff;
-    --on-action: #0c1030;
-  }
-}
-
-/* The form itself is always light, in either theme. */
+/* The order record is always light, in either theme. */
 .paper {
   color-scheme: light;
-  --ink: #131a3a;
-  --muted: #4a5273;
-  --rule: #c3cbdb;
-  --control: #6d7594;
-  --action: #2a35c9;
-  --on-action: #ffffff;
+  --ink: #0b1f1c;
+  --muted: #47605a;
+  --rule: #c3d0c5;
+  --control: #6a8079;
+  --link: #a82f0c;
   color: var(--ink);
   background-color: var(--copy-white);
 }
 .paper-yellow {
-  --muted: #45430f;
-  --rule: #b99c1c;
+  --muted: #4a3f0c;
+  --rule: #b99a28;
   background-color: var(--copy-yellow);
 }
 .paper-pink {
-  --muted: #5c2c40;
-  --rule: #c9708e;
+  --muted: #5a2833;
+  --rule: #c4707f;
   background-color: var(--copy-pink);
 }
+
+/* Small laptops: a 768px screen leaves about 620px for the page. */
+@custom-variant short (@media (max-height: 46rem));
 
 @theme inline {
   --color-bg: var(--bg);
@@ -94,6 +87,10 @@
   --color-action: var(--action);
   --color-action-hover: var(--action-hover);
   --color-on-action: var(--on-action);
+  --color-action-edge: var(--action-edge);
+  --color-link: var(--link);
+  --color-stage: var(--stage);
+  --color-beam: var(--beam);
   --color-copy-white: var(--copy-white);
   --color-copy-yellow: var(--copy-yellow);
   --color-copy-pink: var(--copy-pink);
@@ -128,12 +125,12 @@
     cursor: pointer;
   }
   :focus-visible {
-    outline: 3px solid var(--action);
+    outline: 3px solid var(--link);
     outline-offset: 3px;
   }
   ::selection {
     background: var(--copy-yellow);
-    color: #131a3a;
+    color: #0b1f1c;
   }
 }
 
@@ -159,15 +156,72 @@
 /* A row of half-round bites along the top edge, like a torn-off copy.
    The gradient draws the outline of each bite, the mask cuts it out. */
 @utility perforated-top {
-  background-image: radial-gradient(circle at 7px 0, #131a3a 4.4px, #0000 4.9px);
+  background-image: radial-gradient(circle at 7px 0, #0b1f1c 4.4px, #0000 4.9px);
   background-size: 14px 100%;
   background-origin: border-box;
-  mask: radial-gradient(circle at 7px 0, #0000 3.4px, #000 3.9px) 0 0 / 14px 100% repeat-x border-box;
+  mask: radial-gradient(circle at 7px 0, #0000 3.4px, #000 3.9px) 0 0 / 14px 100% repeat-x
+    border-box;
 }
 
-/* ---------- Hero form ---------- */
+/* One light, upper left. Everything raised throws its shadow down and right. */
+@utility cast {
+  box-shadow:
+    2px 3px 4px rgb(var(--shadow) / calc(var(--shadow-strength) * 0.6)),
+    14px 22px 34px rgb(var(--shadow) / var(--shadow-strength));
+}
+@utility cast-far {
+  box-shadow:
+    3px 5px 8px rgb(var(--shadow) / calc(var(--shadow-strength) * 0.6)),
+    34px 52px 80px rgb(var(--shadow) / var(--shadow-strength));
+}
+/* Between copies: lighter, so yellow and pink stay clean */
+@utility cast-near {
+  box-shadow:
+    2px 3px 5px rgb(var(--shadow) / calc(var(--shadow-strength) * 0.5)),
+    12px 18px 26px rgb(var(--shadow) / calc(var(--shadow-strength) * 0.55));
+}
+/* Light falling across a surface from the same direction */
+@utility lit {
+  background-image: linear-gradient(118deg, var(--beam) 0%, #0000 58%);
+}
 
-/* These run in CSS so they start with the first paint, before any script. */
+/* ---------- Hero ----------
+   Runs in CSS, so it starts with the first paint, before any script. */
+
+.hero-table {
+  background-image:
+    linear-gradient(90deg, var(--rule) 1px, #0000 1px),
+    linear-gradient(118deg, var(--beam), #0000 62%);
+  background-size:
+    84px 100%,
+    100% 100%;
+  mask: radial-gradient(closest-side, #000 45%, #0000);
+  /* Below the lowest copy */
+  transform: translateZ(-90px);
+}
+
+.hero-perspective {
+  perspective: 1500px;
+  perspective-origin: 30% 40%;
+  /* On a phone the symbol forms higher up, so the intro is on screen. */
+  --lift: -210px;
+  --bar-sx: 0.54;
+  --bar-sy: 0.1;
+}
+.hero-pose {
+  transform-style: preserve-3d;
+  transform: scale(0.95) rotateX(7deg) rotateY(-7deg) rotateZ(1deg);
+}
+@media (min-width: 64rem) {
+  .hero-perspective {
+    --lift: 0px;
+    --bar-sx: 0.36;
+  }
+  .hero-pose {
+    transform: rotateX(17deg) rotateY(-19deg) rotateZ(5deg);
+  }
+}
+
 @keyframes field-in {
   from {
     opacity: 0;
@@ -182,20 +236,120 @@
 }
 @keyframes separate {
   from {
-    transform: translate(var(--from-x), var(--from-y));
+    transform: translate(calc(var(--slot-x) * -1), calc(var(--slot-y) * -1));
   }
+}
+
+/* Intro: the stamp lands, leaves the symbol, and its three bars open into
+   the three copies. 1.2 seconds in total. */
+@keyframes die {
+  0% {
+    opacity: 0;
+    transform: translate(-46px, calc(var(--lift) - 150px)) scale(1.7) rotate(-9deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  30%,
+  42% {
+    opacity: 1;
+    transform: translate(0, var(--lift)) scale(1);
+  }
+  62%,
+  100% {
+    opacity: 0;
+    transform: translate(-30px, calc(var(--lift) - 170px)) scale(1.5) rotate(-7deg);
+  }
+}
+@keyframes unfold {
+  0%,
+  29% {
+    opacity: 0;
+  }
+  30%,
+  60% {
+    opacity: 1;
+    transform: translate3d(
+        calc(var(--slot-x) * -1),
+        calc(var(--slot-y) * -1 + var(--bar-y) + var(--lift)),
+        calc(var(--slot-z) * -1)
+      )
+      scale(var(--bar-sx), var(--bar-sy));
+    animation-timing-function: cubic-bezier(0.3, 0.9, 0.25, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes joint {
+  0%,
+  29%,
+  63%,
+  100% {
+    opacity: 0;
+  }
+  30%,
+  62% {
+    opacity: 1;
+  }
+}
+@keyframes content-in {
+  0%,
+  78% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.intro-only {
+  display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .field-in {
-    animation: field-in 320ms var(--ease-out-firm) backwards;
-    animation-delay: calc(350ms + var(--i, 0) * 210ms);
+    animation: field-in 300ms var(--ease-out-firm) backwards;
+    animation-delay: calc(var(--t0) + 300ms + var(--i, 0) * 170ms);
   }
   .stamp-in {
-    animation: stamp-in 240ms var(--ease-out-firm) 1650ms backwards;
+    animation: stamp-in 220ms var(--ease-out-firm) calc(var(--t0) + 1300ms) backwards;
   }
   .separate {
-    animation: separate 700ms var(--ease-out-firm) 2050ms backwards;
+    animation: separate 700ms var(--ease-out-firm) 1650ms backwards;
+  }
+  html[data-intro] {
+    --t0: 850ms;
+  }
+  html[data-intro="skip"] {
+    --t0: 0ms;
+  }
+  html[data-intro] .separate {
+    animation: none;
+  }
+  html[data-intro="play"] {
+    .separate {
+      animation: unfold 1200ms linear both;
+    }
+    .sheet-content {
+      animation: content-in 1200ms linear both;
+    }
+    /* Above the text on a phone, but never in the way of a tap */
+    .hero-perspective {
+      position: relative;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .intro-only {
+      display: block;
+    }
+    .intro-die {
+      animation: die 1200ms ease-in-out both;
+    }
+    .intro-joint {
+      animation: joint 1200ms linear both;
+    }
   }
 }
 
@@ -207,7 +361,7 @@
   display: none;
 }
 
-@media (min-width: 64rem) and (min-height: 43rem) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 72rem) and (min-height: 37.5rem) and (prefers-reduced-motion: no-preference) {
   html[data-js] .story-pinned {
     display: block;
   }
@@ -229,4 +383,25 @@
   .strip-stamp {
     animation: stamp-in 220ms var(--ease-out-firm);
   }
+}
+
+/* While the sheet changes shape, only the travelling values are shown.
+   The rest of the text and the ruled lines arrive once the sheet is in place. */
+@keyframes text-in {
+  0%,
+  55% {
+    opacity: 0;
+  }
+}
+@keyframes rules-in {
+  0%,
+  55% {
+    border-color: #0000;
+  }
+}
+.record-body :is(p, dt, dd, th, td, span):not(:has(.travels), .travels, .travels *) {
+  animation: text-in 480ms linear;
+}
+.record-body :is(div, dl, table, tr, td, th):has(.travels, p, dt, dd, th, td) {
+  animation: rules-in 480ms linear;
 }

@@ -10,7 +10,11 @@ export type StoryKit = {
   /** The order record itself: the white original. `torn` gives it a perforated top. */
   Record: ComponentType<{ className?: string; torn?: boolean; children: ReactNode }>;
   /** A value that travels with the record from stage to stage */
-  Value: ComponentType<{ id: "no" | "customer" | "item" | "amount"; className?: string; children: ReactNode }>;
+  Value: ComponentType<{
+    id: "no" | "customer" | "item" | "amount";
+    className?: string;
+    children: ReactNode;
+  }>;
   /** Data gained at this stage */
   New: ComponentType<{ className?: string; children: ReactNode }>;
   /** Bar from 0 to 1 */
@@ -20,7 +24,11 @@ export type StoryKit = {
 
 export const staticKit: StoryKit = {
   Record: ({ className = "", torn, children }) => (
-    <div className={`paper border border-[#131a3a] ${torn ? "perforated-top" : ""} ${className}`}>{children}</div>
+    <div
+      className={`paper cast border border-[#0b1f1c] ${torn ? "perforated-top" : ""} ${className}`}
+    >
+      {children}
+    </div>
   ),
   Value: ({ className = "", children }) => (
     <span className={`inline-block ${className}`}>{children}</span>

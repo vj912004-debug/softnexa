@@ -6,7 +6,11 @@ import { StoryStrip } from "./story-strip";
 
 export function OrderStory() {
   return (
-    <section id="order-story" aria-labelledby="story-title" className="scroll-mt-(--header-h) border-t border-rule">
+    <section
+      id="order-story"
+      aria-labelledby="story-title"
+      className="scroll-mt-(--header-h) bg-stage"
+    >
       <div className="shell grid gap-6 pt-16 pb-12 sm:pt-24 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <h2
           id="story-title"
@@ -21,7 +25,7 @@ export function OrderStory() {
           </p>
           <a
             href="#after-story"
-            className="mt-2 inline-flex min-h-11 items-center font-semibold text-action underline decoration-2 underline-offset-4"
+            className="mt-2 inline-flex min-h-11 items-center font-semibold text-link underline decoration-2 underline-offset-4"
           >
             Skip the story
           </a>
@@ -33,11 +37,11 @@ export function OrderStory() {
         <ol className="shell mt-6 grid max-w-3xl gap-16">
           {stages.map((stage, i) => (
             <li key={stage.id} data-stage={i} className="scroll-mt-40">
-              <h3 className="flex items-baseline gap-3 text-4xl font-extrabold [font-stretch:110%]">
-                <span className="record text-2xl text-action">{i + 1}</span>
+              <h3 className="relative z-10 flex items-baseline gap-3 text-4xl font-extrabold [font-stretch:110%]">
+                <span className="record text-2xl text-muted">{i + 1}</span>
                 {stage.name}
               </h3>
-              <p className="mt-3 mb-5 max-w-[46ch]">{stage.text}</p>
+              <p className="relative z-10 mt-3 mb-5 max-w-[46ch]">{stage.text}</p>
               <ScreenFrame title={stage.screen}>
                 <StageScreen id={stage.id} kit={staticKit} />
               </ScreenFrame>
