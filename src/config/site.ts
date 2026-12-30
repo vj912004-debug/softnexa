@@ -1,23 +1,21 @@
 /**
- * Company facts. Everything set to `null` is a TODO: fill it in with a real
- * value. Until then the site hides that detail or links to the contact page,
- * so visitors never see a made-up number or a dead link.
+ * Company facts. Anything set to `null` is a TODO: replace it with a real value.
+ * Until then the site shows a clearly labelled placeholder or hides the item, so
+ * visitors never see an invented number or a dead link.
  */
 export const site = {
-  /** TODO: confirm the spelling. The brief says "Softnxa", the repository says "softnexa". */
-  name: "Softnxa",
-  legalName: "Softnxa Technology",
-  /** TODO: live domain, for example "https://example.com" */
-  url: null as string | null,
+  name: "SoftNxa",
+  legalName: "SoftNxa Technology",
+  tagline: "Engineering Tomorrow. Building Beyond.",
+  description:
+    "SoftNxa Technology designs and builds custom software, websites, mobile apps, AI tools and business automation.",
   /** TODO: public email address */
   email: null as string | null,
   /** TODO: phone in international format, for example "+91…" */
   phone: null as string | null,
   /** TODO: WhatsApp number, digits only with country code */
   whatsapp: null as string | null,
-  /** TODO: link to your booking calendar (Cal.com, Calendly, Google) */
-  bookingUrl: null as string | null,
-  /** TODO: office address */
+  /** TODO: office address, on one line */
   address: null as string | null,
   /** TODO: full profile links */
   social: {
@@ -26,5 +24,17 @@ export const site = {
   },
 } as const;
 
-/** Booking link, or the contact page until a calendar is set. */
-export const bookCallHref = site.bookingUrl ?? "/contact";
+/** TODO: check these ranges and the currency against how you quote. */
+export const budgetOptions = [
+  "Not sure yet",
+  "Under ₹1 lakh",
+  "₹1 lakh to ₹5 lakh",
+  "₹5 lakh to ₹15 lakh",
+  "Above ₹15 lakh",
+] as const;
+
+/** The live domain. Set NEXT_PUBLIC_SITE_URL when you deploy. */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
+  /\/$/,
+  "",
+);

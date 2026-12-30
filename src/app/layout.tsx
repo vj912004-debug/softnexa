@@ -1,52 +1,60 @@
 import type { Metadata, Viewport } from "next";
-import { Anybody, Hanken_Grotesk } from "next/font/google";
-import { Header } from "@/components/layout/header";
-import { site } from "@/config/site";
-import { headScript } from "@/lib/theme";
+import { Geist } from "next/font/google";
+import { MotionProvider } from "@/components/animations/motion-provider";
+import { SmoothScroll } from "@/components/animations/smooth-scroll";
+import { SoftNxaMark } from "@/components/brand/logo";
+import { Footer } from "@/components/layout/footer";
+import { PageTools } from "@/components/layout/page-tools";
+import { Header } from "@/components/navigation/header";
+import { site, siteUrl } from "@/config/site";
+import { introScript } from "@/lib/intro";
 import "./globals.css";
 
-const anybody = Anybody({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-anybody",
-  display: "swap",
-});
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-hanken",
-  display: "swap",
-});
+const title = `${site.legalName} | Custom software, websites, apps and AI`;
 
 export const metadata: Metadata = {
-  metadataBase: site.url ? new URL(site.url) : undefined,
-  title: {
-    default: `${site.legalName}: run your whole business in one system`,
-    template: `%s | ${site.name}`,
-  },
-  description:
-    "Custom ERP systems, business websites, document automation and AI assistants for manufacturing, service, rental and logistics businesses.",
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: `%s | ${site.legalName}` },
+  description: site.description,
+  openGraph: { type: "website", siteName: site.legalName, title, description: site.description },
+  twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#0b1f1c",
-};
+export const viewport: Viewport = { themeColor: "#08090c", colorScheme: "dark" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${anybody.variable} ${hanken.variable}`} suppressHydrationWarning>
+    <html lang="en" className={geist.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: headScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
       </head>
       <body className="antialiased">
         <a
           href="#main"
-          className="fixed top-2 left-2 z-50 -translate-y-20 rounded-sheet bg-action px-4 py-3 font-semibold text-on-action focus:translate-y-0"
+          className="fixed top-3 left-3 z-[60] -translate-y-24 rounded-full bg-blue px-5 py-3 font-medium text-white focus:translate-y-0"
         >
           Skip to content
         </a>
-        <Header />
-        <main id="main">{children}</main>
+        <MotionProvider>
+          <SmoothScroll />
+          <PageTools />
+          <Header />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
+        <div
+          className="intro-screen pointer-events-none fixed inset-0 z-[70] place-items-center bg-bg"
+          aria-hidden="true"
+        >
+          <SoftNxaMark className="size-20" />
+        </div>
       </body>
     </html>
   );
