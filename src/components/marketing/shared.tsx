@@ -15,7 +15,7 @@ export function PageCTA({title="Ready to build something better?", description="
   return <section className="shell sn-cta-section"><div className="sn-cta"><div><h2>{title}</h2><p>{description}</p></div><Link href="/contact" className="sn-button sn-button-primary">Start a project</Link></div></section>;
 }
 const shortNames: Record<string, string> = {
-  "custom-software": "Custom software · ERP & CRM",
+  "custom-software": "ERP & CRM software",
   "website-development": "Website development",
   "mobile-apps": "Mobile apps",
   "ai-machine-learning": "AI & machine learning",

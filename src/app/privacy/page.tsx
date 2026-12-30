@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <h2>What we collect</h2>
       <p>When you send the contact form, we receive the details you enter:</p>
       <ul>
-        <li>Your name, email address and phone number</li>
+        <li>Your name, email address and phone number (if provided)</li>
         <li>Your company name, if you give it</li>
         <li>The service, budget range and project description</li>
       </ul>

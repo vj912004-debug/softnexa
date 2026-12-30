@@ -34,10 +34,8 @@ export default function HomePage() {
             <div className="sn-orbit sn-orbit-outer"/><div className="sn-orbit sn-orbit-inner"/>
             <div className="sn-art-glow"/>
             <Image src="/core.webp" alt="" width={1000} height={1000} priority className="sn-core-image" />
-            <div className="sn-art-detail"><span/><span/><span/></div>
           </div>
         </div>
-        <div className="shell sn-hero-bottom"><span>Built around your business.</span><div><span>Custom software</span><span>Digital experiences</span><span>AI & automation</span></div></div>
       </section>
       <section className="shell sn-section" id="services">
         <SectionHeading label="What we do" title="Technology, made useful." description="Focused expertise for every stage of your business." action={<Link href="/services" className="sn-text-link">View all services <ArrowUpRight size={18} aria-hidden="true"/></Link>}/>

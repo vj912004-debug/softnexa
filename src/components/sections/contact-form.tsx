@@ -26,6 +26,17 @@ const problems = {
   offline: "Your message was not sent. Check your internet connection and try again.",
 };
 
+const serviceLabels: Record<string, string> = {
+  "Custom Software Development": "ERP & CRM software",
+  "Website Development": "Website development",
+  "Mobile Application Development": "Mobile apps",
+  "AI & Machine Learning Solutions": "AI solutions",
+  "Business Automation": "Business automation",
+  "UI/UX Design": "UI/UX design",
+  "Cloud & Backend Development": "Cloud & backend",
+  "Digital Transformation": "Digital transformation",
+};
+
 const control =
   "w-full rounded-panel border border-control bg-bg px-4 text-ink transition-colors placeholder:text-muted hover:border-muted focus:border-cyan focus:outline-1 focus:outline-cyan aria-invalid:border-bad";
 
@@ -132,7 +143,7 @@ export function ContactForm() {
           {placeholder}
         </option>
         {options.map((option) => (
-          <option key={option}>{option}</option>
+          <option key={option} value={option}>{name === "service" ? (serviceLabels[option] ?? option) : option}</option>
         ))}
       </select>
       <ChevronDown
