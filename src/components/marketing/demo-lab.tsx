@@ -6,9 +6,9 @@ import Link from "next/link";
 import { ArrowRight, Bot, Check, CheckCircle2, Circle, ClipboardCheck, Database, FileText, LayoutDashboard, Package, Play, RotateCcw, Truck, Users, Workflow } from "lucide-react";
 
 const demoTabs = [
- {id:"erp", label:"ERP operations", icon:LayoutDashboard, description:"Move orders through production, readiness and dispatch."},
- {id:"crm", label:"CRM pipeline", icon:Users, description:"Advance sample leads through a sales pipeline."},
- {id:"automation", label:"Automation",icon:Workflow,description:"Run an example workflow to see how repeated tasks can be automated."},
+ {id:"erp", label:"ERP operations", short:"ERP", icon:LayoutDashboard, description:"Move orders through production, readiness and dispatch."},
+ {id:"crm", label:"CRM pipeline", short:"CRM", icon:Users, description:"Advance sample leads through a sales pipeline."},
+ {id:"automation", label:"Automation",short:"Automation",icon:Workflow,description:"Run an example workflow to see how repeated tasks can be automated."},
 ] as const;
 type Demo = typeof demoTabs[number]["id"];
 type Order = {id:string; item:string; quantity:string; status:"In production"|"Ready"|"Dispatched"};
@@ -69,7 +69,7 @@ export function DemoLab(){
  return <MotionConfig reducedMotion="user">
   <div className="sn-demo-shell">
    <div className="sn-demo-topbar"><div className="sn-demo-brand"><div className="sn-demo-brand-icon"><LayersIcon/></div><div><strong>SoftNxa workspace</strong><span>Interactive product concept</span></div></div><div className="sn-demo-top-actions"><span className="sn-demo-label">Sample data</span><button type="button" className="sn-demo-reset" onClick={reset}><RotateCcw size={17} aria-hidden="true"/> Reset demo</button></div></div>
-   <div className="sn-demo-tabs" role="group" aria-label="Choose a demo">{demoTabs.map(({id,label,icon:Icon})=><button key={id} type="button" aria-pressed={demo===id} onClick={()=>choose(id)}><Icon size={19} aria-hidden="true"/>{label}</button>)}</div>
+   <div className="sn-demo-tabs" role="group" aria-label="Choose a demo">{demoTabs.map(({id,label,short,icon:Icon})=><button key={id} type="button" aria-label={label} aria-pressed={demo===id} onClick={()=>choose(id)}><Icon size={19} aria-hidden="true"/><span className="sn-demo-tab-full">{label}</span><span className="sn-demo-tab-short" aria-hidden="true">{short}</span></button>)}</div>
    <motion.div key={demo} className="sn-demo-content" initial={{opacity:.8,y:7}} animate={{opacity:1,y:0}} transition={{duration:.3}}>
     <div className="sn-demo-heading"><div><h2>{activeTab.label}</h2><p>{activeTab.description}</p></div><span className="sn-demo-live"><span/> Preview mode</span></div>
     {demo==="erp"&&<>

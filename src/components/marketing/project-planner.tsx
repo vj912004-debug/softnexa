@@ -23,7 +23,11 @@ export function ProjectPlanner() {
   const changeGoal=(id:GoalId)=>setPlan(p=>({...p,goal:id,features:[]}));
   const go=(next:number)=>{
     setStep(next);setNotice("");
-    requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));
+    requestAnimationFrame(()=>{
+      heading.current?.focus({preventScroll:true});
+      // The next step should not remain above the fold after tapping Continue.
+      if (window.matchMedia("(max-width: 767px)").matches) heading.current?.scrollIntoView({block:"start",behavior:"instant"});
+    });
   };
   const toggle=(index:number)=>setPlan(p=>({...p,features:p.features.includes(index)?p.features.filter(i=>i!==index):[...p.features,index]}));
   async function copyBrief(){

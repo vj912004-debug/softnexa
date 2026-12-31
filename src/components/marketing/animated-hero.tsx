@@ -4,7 +4,7 @@ import { ArrowUpRight, BrainCircuit, Code2, Database, LayoutGrid, Sparkles } fro
 import { motion, MotionConfig, useInView, useReducedMotion, type Transition, type Variants } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 
 const smooth: Transition = { duration: 0.72, ease: [0.22, 1, 0.36, 1] };
 const reveal: Variants = {
@@ -21,11 +21,22 @@ const nodes = [
   { label: "AI & automation", icon: BrainCircuit, href: "/solutions", position: "ai" },
 ] as const;
 
+// A compact entrance on every screen; continuous effects only on capable desktop pointers.
+const desktopMotionQuery = "(min-width: 768px) and (hover: hover) and (pointer: fine)";
+function subscribeDesktopMotion(onChange: () => void) {
+  const media = window.matchMedia(desktopMotionQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+function getDesktopMotion() { return window.matchMedia(desktopMotionQuery).matches; }
+function getServerDesktopMotion() { return false; }
+
 function HeroArtwork() {
   const stage = useRef<HTMLDivElement>(null);
   const inView = useInView(stage, { amount: 0.2 });
   const reduced = useReducedMotion();
-  const alive = inView && !reduced;
+  const desktopMotion = useSyncExternalStore(subscribeDesktopMotion, getDesktopMotion, getServerDesktopMotion);
+  const alive = inView && !reduced && desktopMotion;
 
   return (
     <motion.div
@@ -35,6 +46,7 @@ function HeroArtwork() {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ ...smooth, delay: 0.1 }}
     >
+      <div className="sn-hero-art-stage">
       <div className="sn-hero-gridlines" aria-hidden="true" />
       <div className="sn-orbit sn-orbit-outer" aria-hidden="true" />
       <div className="sn-orbit sn-orbit-inner" aria-hidden="true" />
@@ -52,9 +64,11 @@ function HeroArtwork() {
         animate={alive ? { y: [0, -9, 0], rotate: [0, 1.6, 0] } : { y: 0, rotate: 0 }}
         transition={alive ? { duration: 6, ease: "easeInOut", repeat: Infinity } : { duration: 0.3 }}
       >
-        <Image src="/core.webp" alt="" width={1000} height={1000} preload sizes="(max-width: 767px) 86vw, (max-width: 1280px) 42vw, 530px" className="sn-core-image" />
+        <Image src="/core.webp" alt="" width={1000} height={1000} preload sizes="(max-width: 479px) 66vw, (max-width: 767px) 300px, (max-width: 1280px) 42vw, 530px" className="sn-core-image" />
       </motion.div>
 
+      </div>
+      <div className="sn-hero-nodes">
       {nodes.map(({ label, icon: Icon, href, position }, i) => (
         <motion.div
           key={position}
@@ -62,7 +76,7 @@ function HeroArtwork() {
           initial={{ opacity: 0.75, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...smooth, delay: 0.28 + i * 0.1 }}
-          whileHover={reduced ? undefined : { y: -4 }}
+          whileHover={!desktopMotion || reduced ? undefined : { y: -4 }}
         >
           <Link href={href} className="sn-hero-node-link" aria-label={`Explore ${label}`}>
             <span className="sn-hero-node-icon"><Icon size={19} strokeWidth={1.7} aria-hidden="true" /></span>
@@ -70,6 +84,7 @@ function HeroArtwork() {
           </Link>
         </motion.div>
       ))}
+      </div>
     </motion.div>
   );
 }

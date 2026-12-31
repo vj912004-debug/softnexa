@@ -155,7 +155,7 @@ export function ProjectPreview({ kind, className = "" }: { kind: Kind; className
   return (
     <div
       aria-hidden="true"
-      className={`grid place-items-center overflow-clip p-5 sm:p-12 ${stages[kind]} ${className}`}
+      className={`sn-preview sn-preview-${kind} grid place-items-center overflow-clip p-5 sm:p-12 ${stages[kind]} ${className}`}
     >
       <Preview />
     </div>
